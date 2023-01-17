@@ -59,7 +59,6 @@ This project proposes the implementation of the UDCT which, in addition to not h
 ### Mentors
 
 @cako
-
 @mrava87
 
 ### Expected Size of Project
