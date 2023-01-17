@@ -111,6 +111,8 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
 
 @mrava87
 
+@hongyx11
+
 @cako
 
 ### Expected Size of Project
@@ -140,6 +142,8 @@ XXX
 @mrava87
 
 @cako
+
+@ hongyx11
 
 ### Expected Size of Project
 
