@@ -75,28 +75,53 @@ Medium
 
 ### Description
 
-XX
+PyLops has been developed from the ground up to solve large-scale linear inverse problems with scalability in mind. By leveraging matrix-free operators and iterative solvers, problems with model size ranging from hundreds to millions of parameters can be solved with the same codebase and user experience.
+
+Nevertheless, the continuous growth of scientific datasets and the
+
+Nevertheless, two common scenarios arise in many scientific applications that may require the use of distributed computing alongside matrix-free linear algebra:
+- The size of the model and/or data we want to invert for exceeds the maximum size of the memory of a single machine used to perform our computations;
+- The operator we wish to invert for is composed of many (possibly very expensive) computational blocks that can be easily parallelized.
+
+In this project we aim to extend PyLops to handle such scenarios
+
+When dealing with distributed inverse problems we can think of 3 main courses of action:
+Both model and data are fully distributed across nodes. There is no communication or minimal communication in the operators. Communication happens in the solver when dot products of model and data are required. Example: Post-stack seismic inversion, where each node has a portion of the model and data and the only communication happens if we want to add a spatial regularizer on the model;
+Data are distributed across nodes but model is available at all nodes. No communication happens in the forward pass, communication happens in adjoint pass where models produced by each node must be summed. Communications also happens in the solver when dot products of data are required. Example: least squares migration
+Both model and data are available in all nodes (or just in the master). There is communication only happening withing the operator with master sending some part of the model/data to workers and workers performing some computations. No communication is required in the solver. Example: MDC-based inversions (allows storing out-of-memory kernels)
+
 
 ### Expected Outcomes
 
-XXX
+* A **Python 3 package** (which will be later integrated in the PyLops codebase) containing:
+    * A `DistributedArray` container for distributed NumPy/CuPy arrays and methods performing basic mathematical operations (e.g., sum, element-wise product, dot product) in a distributed fashion;
+    * Convert one (or more) of the PyLops solvers to work `DistributedArray` arrays.
+* A **test suite** that ensures correctness of the various methods implemented in `DistributedArray` and the solver(s).
+* `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes).
+* Examples  comparison between the resulting UDCT implementation and the FDCT (via [Curvelops](https://github.com/PyLops/curvelops)).
+* One or more **Examples** showcasing the distributed features on a real life problem from the PyLops library.
 
 ### Skills Required
 
-XXX
+* Python 3
+* Good knowledge of NumPy and basic knowledge of PyLops and its inner working. 
+* Basic knowledge of MPI programming. Some experience with MPI4Py is preferred, but not required!
+* A Python testing suite such as `pytest` or `unittest`. Mentors can help those eager to learn.
+
 
 ### Mentors
 
 @mrava87
+
 @cako
 
 ### Expected Size of Project
 
-XX
+Medium (175 hours)
 
 ### Difficulty
 
-XX
+Medium
 
 # Project #3: Multi-GPU backend for distributed inverse problems
 
@@ -115,12 +140,11 @@ XXX
 ### Mentors
 
 @mrava87
+
 @cako
 
 ### Expected Size of Project
 
-XX
+Medium (175 hours)
 
 ### Difficulty
-
-XX
