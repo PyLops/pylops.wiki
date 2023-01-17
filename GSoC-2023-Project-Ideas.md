@@ -80,7 +80,7 @@ XX
 
 XX
 
-# Project #2: Multi-GPU backend for distributed inverse problems
+# Project #3: Multi-GPU backend for distributed inverse problems
 
 ### Description
 
