@@ -8,3 +8,101 @@ Contributing to PyLops will help everyone in the Python ecosystem to run large-s
 This year, we are planning to accept 1 student in total and below we provide 3 possible projects we would like them to work on.
 
 ## Getting Started
+
+If you are new to PyLops and would like to become familiar with our codebase, take a look at some of our tutorials:
+
+- Transform 2022: Youtube video [links](https://www.youtube.com/watch?v=RIeVkuY_ivQ).
+- Transform 2021: Youtube video [links](https://www.youtube.com/watch?v=4GaVtE1ciLw).
+- Swung Rendezvous 2021: Youtube video [links](https://www.youtube.com/watch?v=rot1K1xr5H4).
+- PyDataGlobal 2020: Youtube video [links](https://github.com/PyLops/pylops_pydata2020).
+
+It is also a good idea to browse through our main [documentation](http://pylops.readthedocs.io) and its [tutorials](https://pylops.readthedocs.io/en/stable/tutorials/index.html) and [gallery](https://pylops.readthedocs.io/en/stable/gallery/index.html).
+
+**Notes**
+
+On the student registration form, please prefix your title with PyLops: and choose N/A for "NumFOCUS proposal tag".
+
+
+## Projects
+
+# Project #1: Curvelets in PyLops
+
+### Description
+
+XX
+
+### Expected Outcomes
+
+XXX
+
+### Skills Required
+
+XXX
+
+### Mentors
+
+@cako
+@mrava87
+
+### Expected Size of Project
+
+XX
+
+### Difficulty
+
+XX
+
+
+# Project #2: MPI backend for distributed inverse problems
+
+### Description
+
+XX
+
+### Expected Outcomes
+
+XXX
+
+### Skills Required
+
+XXX
+
+### Mentors
+
+@mrava87
+@cako
+
+### Expected Size of Project
+
+XX
+
+### Difficulty
+
+XX
+
+# Project #2: Multi-GPU backend for distributed inverse problems
+
+### Description
+
+XX
+
+### Expected Outcomes
+
+XXX
+
+### Skills Required
+
+XXX
+
+### Mentors
+
+@mrava87
+@cako
+
+### Expected Size of Project
+
+XX
+
+### Difficulty
+
+XX
