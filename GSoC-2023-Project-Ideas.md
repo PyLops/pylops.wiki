@@ -77,19 +77,17 @@ Medium
 
 PyLops has been developed from the ground up to solve large-scale linear inverse problems with scalability in mind. By leveraging matrix-free operators and iterative solvers, problems with model size ranging from hundreds to millions of parameters can be solved with the same codebase and user experience.
 
-Nevertheless, the continuous growth of scientific datasets and the
-
-Nevertheless, two common scenarios arise in many scientific applications that may require the use of distributed computing alongside matrix-free linear algebra:
+Nevertheless, with the continuous growth of scientific datasets and the desire for higher resolution, two common scenarios arise that may require the use of distributed computing alongside matrix-free linear algebra:
 - The size of the model and/or data we want to invert for exceeds the maximum size of the memory of a single machine used to perform our computations;
 - The operator we wish to invert for is composed of many (possibly very expensive) computational blocks that can be easily parallelized.
 
-In this project we aim to extend PyLops to handle such scenarios
+In this project we aim to extend PyLops to handle such scenarios with the help of MPI, and more specifically the [MPI4Py](http://mpi4py.readthedocs.io) library. When dealing with distributed inverse problems we identify 3 main possible scenario:
 
-When dealing with distributed inverse problems we can think of 3 main courses of action:
-Both model and data are fully distributed across nodes. There is no communication or minimal communication in the operators. Communication happens in the solver when dot products of model and data are required. Example: Post-stack seismic inversion, where each node has a portion of the model and data and the only communication happens if we want to add a spatial regularizer on the model;
-Data are distributed across nodes but model is available at all nodes. No communication happens in the forward pass, communication happens in adjoint pass where models produced by each node must be summed. Communications also happens in the solver when dot products of data are required. Example: least squares migration
-Both model and data are available in all nodes (or just in the master). There is communication only happening withing the operator with master sending some part of the model/data to workers and workers performing some computations. No communication is required in the solver. Example: MDC-based inversions (allows storing out-of-memory kernels)
+- Both model and data are fully distributed across nodes. There is no communication or minimal communication in the modelling operator. Communication happens in the solver when dot-products of model and data vectors are applied, and in regularization operators (e.g., Laplacian). Example: [Post-stack seismic inversion](https://pylops.readthedocs.io/en/stable/tutorials/poststack.html#sphx-glr-tutorials-poststack-py), where each node has a portion of the model and data and the only communication happens if we want to add a spatial regularizer on the model;
 
+- Data are distributed across nodes but model is available at all nodes. No communication happens in the forward pass, communication happens in adjoint pass where models produced by each node must be summed. Communications also happens in the solver when dot products of data are required. Example: [CT/MRI imaging](https://pylops.readthedocs.io/en/stable/tutorials/ctscan.html#sphx-glr-tutorials-ctscan-py), or [seismic least-squares migration](https://pylops.readthedocs.io/en/stable/tutorials/lsm.html#sphx-glr-tutorials-lsm-py).
+
+- Both model and data are available in all nodes (or just in the master). There is communication only happening withing the operator with master sending some part of the model/data to workers and workers performing some computations. No communication is required in the solver. Example: MDC-based inversions (allows storing out-of-memory kernels).
 
 ### Expected Outcomes
 
