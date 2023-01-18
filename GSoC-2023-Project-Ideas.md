@@ -128,7 +128,9 @@ Medium
 
 Since 2021, PyLops has a dual, fully interchangeable backend supporting operations with NumPy (CPU) and CuPy (GPU). This allows users to develop their codes on laptops and easily switch to workstations or cloud instances equipped with a GPU with minimal modification to their codes (i.e., simply turning all NumPy arrays into CuPy arrays).
 
-In a similar fashion to what described in Project 2, this projects aims to extend PyLops’ GPU capability to multi-GPU scenarios. More specifically, whilst one could simply use an MPI-based solution to distribute computations to multiple GPUs physically co-located or placed on multiple machines, in this project we aim to develop codes targeting the former scenario where data can be directly exchanged between GPUs without incurring in any extra cost arising from device-to-host and host-to-device data movement. 
+In a similar fashion to what described in Project 2, this projects aims to extend PyLops’ GPU capability to multi-GPU scenarios. More specifically, whilst one could simply use an MPI-based solution to distribute computations to multiple GPUs physically co-located or placed on multiple machines, in this project we aim to develop codes targeting the scenario where data can be directly exchanged between physically co-located GPUs without incurring in any extra cost arising from device-to-host and host-to-device data movement. 
+
+CuPy currently provides all the building block required for such an endeavor: more specifically, [cupy.cuda.Device](https://docs.cupy.dev/en/stable/reference/generated/cupy.cuda.Device.html) allows user to move data between host and devices and control where computations are performed (see also https://docs.cupy.dev/en/stable/user_guide/basic.html#data-transfer). Similarly, 
 
 Users will benefit from outcome of this project as a standalone new feature, and this may later be also integrated with the outcome of Project 2 to allow a double level of parallelism.
 
