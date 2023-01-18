@@ -94,7 +94,7 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
 * A **Python 3 package** (which will be later integrated in the PyLops codebase) containing:
     * A `DistributedArray` container for distributed NumPy/CuPy arrays and methods performing basic mathematical operations (e.g., sum, element-wise product, dot product) in a distributed fashion;
     * One (or more) of the PyLops solvers converted to work with `DistributedArray` arrays.
-* `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes). These methods are of vital importance as lie at the basis of many commonly used regularizations (e.g., Thickonov, TV).
+* `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes). These methods are of vital importance as lie at the basis of many commonly used regularizations (e.g., Tikhonov, TV).
 * A **test suite** that ensures correctness of the methods implemented in the project.
 * One or more **examples** showcasing the new distributed features on a real life problems from the PyLops library.
 
@@ -126,7 +126,11 @@ Medium
 
 ### Description
 
-XX
+Since 2021, PyLops has a dual, fully interchangeable backend supporting operations with NumPy (CPU) and CuPy (GPU). This allows users to develop their codes on laptops and easily switch to workstations or cloud instances equipped with a GPU with minimal modification to their codes (i.e., simply turning all NumPy arrays into CuPy arrays).
+
+In a similar fashion to what described in Project 2, this projects aims to extend PyLops’ GPU capability to multi-GPU scenarios. More specifically, whilst one could simply use an MPI-based solution to distribute computations to multiple GPUs physically co-located or placed on multiple machines, in this project we aim to develop codes targeting the former scenario where data can be directly exchanged between GPUs without incurring in any extra cost arising from device-to-host and host-to-device data movement. 
+
+Users will benefit from outcome of this project as a standalone new feature, and this may later be also integrated with the outcome of Project 2 to allow a double level of parallelism.
 
 ### Expected Outcomes
 
