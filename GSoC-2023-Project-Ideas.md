@@ -94,7 +94,7 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
 * A **Python 3 package** (which will be later integrated in the PyLops codebase) containing:
     * A `DistributedArray` container for distributed NumPy/CuPy arrays and methods performing basic mathematical operations (e.g., sum, element-wise product, dot product) in a distributed fashion;
     * One (or more) of the PyLops solvers converted to work with `DistributedArray` arrays.
-* `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes). These methods are of vital importance as lie at the basis of many commonly used regularizations (e.g., Tikhonov, TV).
+    * `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes). These methods are of vital importance as lie at the basis of many commonly used regularizations (e.g., Tikhonov, TV).
 * A **test suite** that ensures correctness of the methods implemented in the project.
 * One or more **examples** showcasing the new distributed features on a real life problems from the PyLops library.
 
