@@ -93,6 +93,7 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
 
 * A **Python 3 package** (which will be later integrated in the PyLops codebase) containing:
     * A `DistributedArray` container for distributed NumPy/CuPy arrays and methods performing basic mathematical operations (e.g., sum, element-wise product, dot product) in a distributed fashion;
+    * Three operators `MPIHStack`, `MPIVStack`, `MPIBlockDiag` wrapping basic PyLops operators and instructing PyLops about which type of 'MPI-reduction' to perform over multiple processes (e.g., `MPIHStack` applies sum-reduction in forward mode, `MPIVStack` applies sum-reduction in forward mode).
     * One (or more) of the PyLops solvers converted to work with `DistributedArray` arrays.
     * `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes). These methods are of vital importance as lie at the basis of many commonly used regularizations (e.g., Tikhonov, TV).
 * A **test suite** that ensures correctness of the methods implemented in the project.
@@ -104,7 +105,6 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
 * Good knowledge of NumPy and basic knowledge of PyLops and its inner working. 
 * Basic knowledge of MPI programming. Some experience with MPI4Py is preferred, but not required!
 * A Python testing suite such as `pytest` or `unittest`. Mentors can help those eager to learn.
-
 
 ### Mentors
 
@@ -138,8 +138,7 @@ Finally, whilst PyLops’ users will benefit from the outcome of this project as
 
 * A set of new features added directly into the PyLops main library including:
     * A `MultiGPUArray` container for multi-gpu CuPy arrays and methods performing basic mathematical operations (e.g., sum, element-wise product, dot product) in a distributed fashion;
-    * One (or more) of the PyLops solvers converted to work with `MultiGPUArray` arrays.
-* `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to multi-gpu arrays (i.e., partially communicating edge values across GPUs).
+    * Similar outcomes to points 2, 3, and 4 in Project 2.
 * A **test suite** that ensures correctness of the methods implemented in the project.
 * One or more **examples** showcasing the new multi-gpu features on a real life problems from the PyLops library.
 
@@ -147,19 +146,22 @@ Finally, whilst PyLops’ users will benefit from the outcome of this project as
 
 * Python 3
 * Good knowledge of NumPy and CuPy. Basic knowledge of PyLops and its inner working is also preferred but not required.
-* Good understanding of GPU programming
+* Good understanding of GPU programming.
 * A Python testing suite such as `pytest` or `unittest`. Mentors can help those eager to learn.
 
 ### Mentors
 
 @mrava87
 
+@hongyx11
+
 @cako
 
-@ hongyx11
 
 ### Expected Size of Project
 
 Medium (175 hours)
 
 ### Difficulty
+
+Medium
