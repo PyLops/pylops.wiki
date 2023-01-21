@@ -106,6 +106,9 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
 * Basic knowledge of MPI programming. Some experience with MPI4Py is preferred, but not required!
 * A Python testing suite such as `pytest` or `unittest`. Mentors can help those eager to learn.
 
+**The participant must have access to a machine with MPI installation available**
+
+
 ### Mentors
 
 @mrava87
@@ -148,6 +151,8 @@ Finally, whilst PyLops’ users will benefit from the outcome of this project as
 * Good knowledge of NumPy and CuPy. Basic knowledge of PyLops and its inner working is also preferred but not required.
 * Good understanding of GPU programming.
 * A Python testing suite such as `pytest` or `unittest`. Mentors can help those eager to learn.
+
+**The participant must have access to a machine with at least 2 GPUs available**
 
 ### Mentors
 
