@@ -96,7 +96,7 @@ In this project we aim to extend PyLops to handle such scenarios with the help o
     * Three operators `MPIHStack`, `MPIVStack`, `MPIBlockDiag` wrapping basic PyLops operators and instructing PyLops about which type of 'MPI-reduction' to perform over multiple processes (e.g., `MPIHStack` applies sum-reduction in forward mode, `MPIVStack` applies sum-reduction in forward mode).
     * One (or more) of the PyLops solvers converted to work with `DistributedArray` arrays.
     * `FirstDerivative` and `SecondDerivative` operators that apply finite-difference stencils to distributed arrays (i.e., partially communicating edge values across processes). These methods are of vital importance as lie at the basis of many commonly used regularizations (e.g., Tikhonov, TV).
-* A **test suite** that ensures correctness of the methods implemented in the project.
+* A **test suite** that ensures correctness of the methods implemented in the project. CI with GitHub Actions using https://github.com/mpi4py/setup-mpi.
 * One or more **examples** showcasing the new distributed features on a real life problems from the PyLops library.
 
 ### Skills Required
