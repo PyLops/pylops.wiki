@@ -28,3 +28,9 @@ List of tasks (in no specific order):
 - [ ] `fun_meyer.py` add docstrings to all functions and create some unittests. I see there is already a docstring for `fun_meyer` but it uses an uncoventional format (need something standard like numpydoc - reccomended - to be able to later get nicely formatted HTML doc)
 
 - [ ] `ucurv.py` add docstrings to all functions/classes and create some unittests. Note that in python classes names should use CamelCase, so here either `UDCT` or `Udct` (I prefer the latter) but not `udct`.
+
+- [ ] test whether a dual backend (numpy/cupy) is feasible by just replacing all `np` with `ncp` where you can use something like https://github.com/PyLops/pylops/blob/3ec6e05e8da4e8a00cd53cac251bc244fe992a22/pylops/utils/backend.py#L126 to get the correct module handlers (numpy/cupy). One option would be to use `cp` directly but this would require making `cupy` a dependency of `ucurv` which however would be a roadblockt to the subsequent PyLops integration as we don't all cupy to be one of our mandatory dependencies.
+
+## UCurv integration in PyLops
+
+- [ ] address all comments in https://github.com/PyLops/pylops/pull/610
