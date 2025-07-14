@@ -20,3 +20,10 @@ List of tasks (in no specific order):
 - [ ] Move `devscript` (so far I see only notebooks) to another repository as notebooks pollute version control make it harder to follow the code history from commits.
 
 - [ ] Add docstring to main `__init__` file (useful when running `help(ucurv)`) - see https://github.com/PyLops/pylops/blob/dev/pylops/__init__.py. Also add version part and use `setuptools_scm` to get automated versioning (follow [PyLops pyproject.toml](https://github.com/PyLops/pylops/blob/dev/pyproject.toml) to set it up
+
+- [ ] `meyerwavelet.py` add docstrings to all functions and create some unittests. Note that using ChatGPT/CoPilot to get a first version of the docstrings and then refine them is becoming a good time saver (do NOT copy-paste without reading as sometimes these AI assistants make mistakes!)
+
+- [ ] `zoneplate.py` add docstrings to all functions and create some unittests
+
+- [ ] `fun_meyer.py` add docstrings to all functions and create some unittests. I see there is already a docstring for `fun_meyer` but it uses an uncoventional format (need something standard like numpydoc - reccomended - to be able to later get nicely formatted HTML doc)
+
