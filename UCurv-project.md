@@ -27,3 +27,4 @@ List of tasks (in no specific order):
 
 - [ ] `fun_meyer.py` add docstrings to all functions and create some unittests. I see there is already a docstring for `fun_meyer` but it uses an uncoventional format (need something standard like numpydoc - reccomended - to be able to later get nicely formatted HTML doc)
 
+- [ ] `ucurv.py` add docstrings to all functions/classes and create some unittests. Note that in python classes names should use CamelCase, so here either `UDCT` or `Udct` (I prefer the latter) but not `udct`.
