@@ -1,6 +1,6 @@
 This page is intended to provide a roadmap (and timelines) for the integration of `https://github.com/yud08/ucurv` into PyLops. It contains tasks that should be accomplished in both projects to bring code and documentation quality to an acceptable level for PyLops to confidently include `ucurv` as a trusted (optional) dependency.
 
-# UCurv
+## UCurv
 
 List of tasks (in no specific order):
 
